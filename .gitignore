@@ -1,0 +1,6 @@
+*.exe
+/aegis
+/aegis-ups
+sim/mode
+sim/received.log
+go.sum.bak

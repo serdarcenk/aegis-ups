@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AEGIS · Güç Kontrol Merkezi</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 28 7v8c0 7.5-5.2 12.6-12 15C9.2 27.6 4 22.5 4 15V7z' fill='%23f5a524'/%3E%3Cpath d='M17.5 7 11 17h4.5L14 25l7-10.5h-4.6z' fill='%23070b12'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-grid"></div>
+
+<header class="top">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 32 32"><path d="M16 2 28 7v8c0 7.5-5.2 12.6-12 15C9.2 27.6 4 22.5 4 15V7z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M17.5 7 11 17h4.5L14 25l7-10.5h-4.6z" fill="currentColor"/></svg>
+    <div>
+      <div class="brand-name">AEGIS</div>
+      <div class="brand-sub">GÜÇ KONTROL MERKEZİ</div>
+    </div>
+  </div>
+  <div class="mode" id="mode"><span class="dot"></span><span id="modeText">BAĞLANIYOR</span></div>
+  <div class="top-right">
+    <div class="chip" id="connChip"><span class="dot"></span><span id="connText">—</span></div>
+    <div class="clock" id="clock">--:--:--</div>
+    <button class="icon-btn" id="btnSettings" title="Ayarlar">
+      <svg viewBox="0 0 24 24"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3.5h-4L10.6 6a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 1.7-1l2.4 1 2-3.4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="banner hidden" id="banner"></div>
+
+<main class="grid">
+  <!-- Güç akışı -->
+  <section class="panel flow-panel">
+    <div class="panel-head"><h2>GÜÇ AKIŞI</h2><span class="sub" id="flowSub">—</span></div>
+    <svg id="flow" viewBox="0 0 900 360" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <linearGradient id="gCore" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#13203a"/><stop offset="1" stop-color="#0a1222"/></linearGradient>
+        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <!-- hatlar -->
+      <path id="lnGrid" class="ln" d="M150 140 H340"/>
+      <path id="lnOut" class="ln" d="M560 140 H750"/>
+      <path id="lnBatt" class="ln" d="M450 225 V270"/>
+      <!-- şebeke -->
+      <g transform="translate(80 140)">
+        <circle r="62" class="node" id="ndGrid"/>
+        <path d="M-26 0c6-14 12-14 18 0s12 14 18 0 12-14 18 0" class="glyph" transform="translate(-6 -10)"/>
+        <text y="26" class="node-lbl">ŞEBEKE</text>
+      </g>
+      <text x="80" y="232" class="val" id="vGridV">— V</text>
+      <text x="80" y="254" class="val-sub" id="vGridHz">— Hz</text>
+      <!-- UPS çekirdek -->
+      <g transform="translate(340 55)">
+        <rect width="220" height="170" rx="14" fill="url(#gCore)" class="core" id="ndCore"/>
+        <text x="110" y="26" class="core-title">UPS · ONLINE</text>
+        <g transform="translate(26 50)">
+          <rect width="58" height="46" rx="6" class="blk"/><text x="29" y="20" class="blk-t">AC</text><text x="29" y="36" class="blk-t">→ DC</text>
+        </g>
+        <g transform="translate(136 50)">
+          <rect width="58" height="46" rx="6" class="blk"/><text x="29" y="20" class="blk-t">DC</text><text x="29" y="36" class="blk-t">→ AC</text>
+        </g>
+        <path d="M84 73 H136" class="bus" id="dcBus"/>
+        <text x="110" y="132" class="core-val" id="vLoad">—%</text>
+        <text x="110" y="154" class="core-sub" id="vTemp">— °C</text>
+      </g>
+      <!-- bilgisayar -->
+      <g transform="translate(820 140)">
+        <circle r="62" class="node" id="ndPC"/>
+        <g class="glyph" transform="translate(-20 -26)"><rect x="0" y="0" width="40" height="26" rx="3"/><path d="M14 33h12M20 26v7"/></g>
+        <text y="26" class="node-lbl">BİLGİSAYAR</text>
+      </g>
+      <text x="820" y="232" class="val" id="vW">— W</text>
+      <text x="820" y="254" class="val-sub" id="vOutV">— V çıkış</text>
+      <!-- akü -->
+      <g transform="translate(450 310)">
+        <rect x="-70" y="-40" width="140" height="80" rx="12" class="node" id="ndBatt"/>
+        <g class="glyph" transform="translate(-22 -24)"><rect x="0" y="4" width="44" height="22" rx="3"/><path d="M8 0v4M36 0v4M8 15h8M28 15h8M32 11v8"/></g>
+        <text y="22" class="node-lbl">AKÜ</text>
+      </g>
+      <text x="560" y="300" class="val left" id="vPack">— V</text>
+      <text x="560" y="322" class="val-sub left" id="vBattState">—</text>
+      <!-- akış parçacıkları -->
+      <g id="particles"></g>
+    </svg>
+  </section>
+
+  <!-- Akü -->
+  <section class="panel batt-panel">
+    <div class="panel-head"><h2>AKÜ</h2><span class="sub">2 × 12 V · tahmini</span></div>
+    <div class="ring-wrap">
+      <svg viewBox="0 0 200 200" class="ring">
+        <circle cx="100" cy="100" r="82" class="ring-bg"/>
+        <circle cx="100" cy="100" r="82" class="ring-fg" id="socRing" stroke-dasharray="515.2" stroke-dashoffset="515.2"/>
+        <g id="ticks"></g>
+      </svg>
+      <div class="ring-center">
+        <div class="ring-val"><span id="socVal">—</span><small>%</small></div>
+        <div class="ring-lbl">KAPASİTE</div>
+      </div>
+    </div>
+    <div class="batt-stats">
+      <div><span class="k">KALAN SÜRE</span><span class="v" id="bRuntime">—</span></div>
+      <div><span class="k">PAKET</span><span class="v" id="bPack">—</span></div>
+      <div><span class="k">HÜCRE</span><span class="v" id="bCell">—</span></div>
+      <div><span class="k">DURUM</span><span class="v" id="bState">—</span></div>
+    </div>
+    <p class="fine">Kapasite UPS'ten okunmaz; gerilim ve tüketilen enerjiden hesaplanır. Kalan süre şu anki yüke göredir.</p>
+  </section>
+
+  <!-- KPI şeridi -->
+  <section class="kpis">
+    <div class="kpi"><div class="k">ANLIK GÜÇ</div><div class="v"><span id="kW">—</span><small>W</small></div><div class="s" id="kWs">—</div></div>
+    <div class="kpi"><div class="k">BUGÜN</div><div class="v"><span id="kToday">—</span><small>kWh</small></div><div class="s" id="kTodayS">—</div></div>
+    <div class="kpi"><div class="k">BU AY</div><div class="v"><span id="kMonth">—</span><small>kWh</small></div><div class="s" id="kMonthS">—</div></div>
+    <div class="kpi"><div class="k">ŞEBEKE · BUGÜN</div><div class="v"><span id="kOut">—</span><small>kesinti</small></div><div class="s" id="kOutS">—</div></div>
+    <div class="kpi"><div class="k">GERİLİM ARALIĞI · BUGÜN</div><div class="v"><span id="kVr">—</span><small>V</small></div><div class="s" id="kVrS">—</div></div>
+  </section>
+
+  <!-- Grafik -->
+  <section class="panel chart-panel">
+    <div class="panel-head">
+      <div class="tabs" id="metricTabs">
+        <button data-m="volt" class="on">GERİLİM</button>
+        <button data-m="power">GÜÇ</button>
+        <button data-m="batt">AKÜ</button>
+        <button data-m="freq">FREKANS</button>
+        <button data-m="temp">SICAKLIK</button>
+        <button data-m="energy">ENERJİ</button>
+      </div>
+      <div class="tabs small" id="rangeTabs">
+        <button data-r="1h" class="on">1 SA</button>
+        <button data-r="24h">24 SA</button>
+        <button data-r="7d">7 GÜN</button>
+        <button data-r="30d">30 GÜN</button>
+      </div>
+    </div>
+    <div class="chart-box"><canvas id="chart"></canvas><div class="tip hidden" id="tip"></div></div>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <!-- Olaylar -->
+  <section class="panel events-panel">
+    <div class="panel-head">
+      <h2>OLAY GÜNLÜĞÜ</h2>
+      <div class="tabs small" id="evTabs">
+        <button data-f="all" class="on">TÜMÜ</button>
+        <button data-f="power">KESİNTİ</button>
+        <button data-f="grid">ŞEBEKE</button>
+        <button data-f="sys">SİSTEM</button>
+      </div>
+    </div>
+    <ul class="events" id="events"></ul>
+  </section>
+
+  <!-- Kontroller -->
+  <section class="panel ctrl-panel">
+    <div class="panel-head"><h2>AKÜ SAĞLIĞI</h2><span class="sub">10 sn test</span></div>
+    <div class="ctrl-row">
+      <button class="btn primary" id="btnTest">AKÜ TESTİ BAŞLAT</button>
+      <div class="ctrl-note">UPS 10 saniye aküden çalışır; yük altındaki gerilim düşüşü kaydedilir. Aküler yaşlandıkça bu düşüş büyür.</div>
+    </div>
+    <div class="tests" id="tests"><div class="empty">Henüz test yok.</div></div>
+  </section>
+
+  <section class="panel ups-panel">
+    <div class="panel-head"><h2>UPS</h2><span class="sub" id="upsFw">—</span></div>
+    <div class="bits" id="bits"></div>
+    <div class="beeper">
+      <div><span class="k">UYARI SESİ</span><span class="v" id="beepState">—</span></div>
+      <button class="btn" id="btnBeep">DEĞİŞTİR</button>
+    </div>
+    <dl class="info" id="upsInfo"></dl>
+  </section>
+
+  <section class="panel prot-panel">
+    <div class="panel-head"><h2>KORUMA</h2><span class="sub" id="protSub">—</span></div>
+    <div class="prot" id="prot"></div>
+    <button class="btn ghost" id="btnProtEdit">KORUMA AYARLARI</button>
+  </section>
+</main>
+
+<footer class="foot"><span id="footL">AEGIS</span><span id="footR"></span></footer>
+
+<!-- Ayarlar -->
+<aside class="drawer hidden" id="drawer">
+  <div class="drawer-in">
+    <div class="drawer-head"><h2>AYARLAR</h2><button class="icon-btn" id="btnClose">✕</button></div>
+    <form id="setForm">
+      <fieldset><legend>BAĞLANTI</legend>
+        <label>Seri port<input name="port" placeholder="auto ya da COM2"></label>
+        <label>Baud<input name="baud" type="number"></label>
+        <label>Sorgu aralığı (sn)<input name="pollSeconds" type="number" step="0.5"></label>
+      </fieldset>
+      <fieldset><legend>UPS VE AKÜ</legend>
+        <label>Nominal güç (W)<input name="ratedW" type="number"></label>
+        <label>Akü kapasitesi (Ah)<input name="batteryAh" type="number" step="0.1"></label>
+        <label>Akü dizisi sayısı<input name="batteryStrings" type="number"></label>
+        <label>Seri hücre sayısı<input name="cells" type="number"></label>
+        <label>Tam şarj süresi (saat)<input name="chargeHours" type="number" step="0.5"></label>
+      </fieldset>
+      <fieldset><legend>ELEKTRİK</legend>
+        <label>Tarife (TL/kWh)<input name="tariffTL" type="number" step="0.01" placeholder="faturandaki birim fiyat"></label>
+        <label>Düşük gerilim eşiği (V)<input name="vLow" type="number"></label>
+        <label>Yüksek gerilim eşiği (V)<input name="vHigh" type="number"></label>
+        <label>Frekans sapma eşiği (Hz)<input name="freqDev" type="number" step="0.1"></label>
+      </fieldset>
+      <fieldset id="fsProt"><legend>KORUMA</legend>
+        <label class="chk"><input name="protectEnabled" type="checkbox"> Koruma açık</label>
+        <label>Eylem<select name="protectAction"><option value="hibernate">Hazırda bekletme</option><option value="shutdown">Kapatma</option><option value="warn">Sadece uyarı</option></select></label>
+        <label>Kesinti süresi (dk)<input name="protectMinutes" type="number" step="0.5"></label>
+        <label>Kapasite eşiği (%)<input name="protectCapacity" type="number"></label>
+        <label>Geri sayım (sn)<input name="protectCountdown" type="number"></label>
+      </fieldset>
+      <fieldset><legend>GENEL</legend>
+        <label class="chk"><input name="notify" type="checkbox"> Windows bildirimleri</label>
+        <label class="chk"><input name="autostart" type="checkbox"> Windows açılınca başlat (tepside)</label>
+      </fieldset>
+      <div class="drawer-foot"><button type="submit" class="btn primary">KAYDET</button><span id="saveMsg"></span></div>
+    </form>
+  </div>
+</aside>
+
+<!-- Koruma geri sayımı -->
+<div class="overlay hidden" id="overlay">
+  <div class="ov-box">
+    <div class="ov-k">KORUMA DEVREDE</div>
+    <div class="ov-count" id="ovCount">60</div>
+    <div class="ov-act" id="ovAct">Hazırda bekletme</div>
+    <div class="ov-reason" id="ovReason">—</div>
+    <button class="btn danger" id="btnCancelProt">İPTAL ET</button>
+  </div>
+</div>
+
+<div class="toast hidden" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
